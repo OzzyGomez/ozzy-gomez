@@ -2,18 +2,17 @@ import React, { useEffect, useRef, useState } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Home from './Pages/Home';
 import Music from './Pages/Music';
-import Videos from './Pages/Videos';
 import Photos from './Pages/Photos';
 import About from './Pages/About';
 import Contact from './Pages/Contact';
 import Recipes from './Pages/Recipes';
 import Recipe from './Pages/Recipe';
+import Cut from './Pages/Cut';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { fab } from '@fortawesome/free-brands-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import Projects from './Pages/Projects';
-import ChicagoRankings from './Pages/ChicagoRankings';
 import SonicGif from './Assets/sonic.gif';
 
 library.add(fab, fas, far);
@@ -29,26 +28,38 @@ function ScrollToTop() {
 }
 
 const App = () => {
-  const [input, setInput] = useState('');
   const [showRunner, setShowRunner] = useState(false);
-  const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputRef = useRef('');
+  const resetTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
 
   useEffect(() => {
+    const secret = 'runner';
     const handleKeyPress = (event: KeyboardEvent) => {
-      setInput((prev) => (prev + event.key).slice(-6)); // Keep only last 6 characters
+      if (event.key.length !== 1) return; // ignore Shift, Arrow keys, etc.
+      inputRef.current = (inputRef.current + event.key.toLowerCase()).slice(
+        -secret.length
+      );
 
-      if ((input + event.key).slice(-6) === 'runner') {
+      if (inputRef.current === secret) {
         setShowRunner(true);
-        setTimeout(() => setShowRunner(false), 6000); // Hide after 6s
-        setInput('');
+        clearTimeout(hideTimeoutRef.current);
+        hideTimeoutRef.current = setTimeout(() => setShowRunner(false), 6000); // Hide after 6s
+        inputRef.current = '';
       }
 
-      timeoutRef.current = setTimeout(() => setInput(''), 3000);
+      // Forget partial input after 3s without a keypress
+      clearTimeout(resetTimeoutRef.current);
+      resetTimeoutRef.current = setTimeout(() => (inputRef.current = ''), 3000);
     };
 
     window.addEventListener('keydown', handleKeyPress);
-    return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [input]);
+    return () => {
+      window.removeEventListener('keydown', handleKeyPress);
+      clearTimeout(resetTimeoutRef.current);
+      clearTimeout(hideTimeoutRef.current);
+    };
+  }, []);
 
   return (
     <HashRouter basename="/">
@@ -68,13 +79,9 @@ const App = () => {
 
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/music" element={<Music />} />
-        <Route path="/projects/videos" element={<Videos />} />
+        <Route path="/projects/cut" element={<Cut />} />
         <Route path="/projects/recipes" element={<Recipes />} />
-        <Route path="/projects/recipe/:id" element={<Recipe />} />
-        <Route
-          path="/projects/chicago-rankings"
-          element={<ChicagoRankings />}
-        />
+        <Route path="/projects/recipes/:slug" element={<Recipe />} />
       </Routes>
     </HashRouter>
   );

@@ -19,7 +19,7 @@ const Page = ({
     <div
       className={clsx(
         className,
-        `text-${color}`,
+        color === 'white' ? 'text-white' : 'text-black',
         'container flex flex-col gap-16 py-8 min-h-dvh'
       )}
       {...props}

@@ -1,30 +1,30 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 // import classes from './Home.module.css';
 import Page from '../../Components/Page';
 import MoonImage from '../../Assets/moon.jpeg';
 import LosGuaposImage from '../../Assets/los-guapos.jpeg';
 
 const Home = () => {
-  const [input, setInput] = useState('');
   const [image, setImage] = useState(MoonImage);
-  // const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const inputRef = useRef('');
 
   useEffect(() => {
+    const secret = 'guapo';
     const handleKeyPress = (event: KeyboardEvent) => {
-      setInput((prev) => (prev + event.key).slice(-6)); // Keep only last 6 characters
+      if (event.key.length !== 1) return; // ignore Shift, Arrow keys, etc.
+      inputRef.current = (inputRef.current + event.key.toLowerCase()).slice(
+        -secret.length
+      );
 
-      if ((input + event.key).slice(-6) === 'guapo') {
+      if (inputRef.current === secret) {
         setImage(LosGuaposImage);
-        // setTimeout(() => setImage(MoonImage), 6000); // Hide after 6s
-        setInput('');
+        inputRef.current = '';
       }
-
-      // timeoutRef.current = setTimeout(() => setInput(''), 5000);
     };
 
     window.addEventListener('keydown', handleKeyPress);
     return () => window.removeEventListener('keydown', handleKeyPress);
-  }, [input]);
+  }, []);
 
   return (
     <div>

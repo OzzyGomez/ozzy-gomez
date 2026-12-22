@@ -9,6 +9,10 @@ interface ImageCardProps extends HTMLProps<HTMLDivElement> {
   aspectRatio?: number | string;
   description?: ReactNode;
   to?: LinkProps['to'];
+  /** External link, opened in a new tab. */
+  href?: string;
+  /** Small label pinned to the top-left corner, e.g. "Coming soon". */
+  badge?: string;
 }
 
 const ImageCard = ({
@@ -16,6 +20,8 @@ const ImageCard = ({
   title,
   subtitle,
   to,
+  href,
+  badge,
   aspectRatio = 4 / 5,
   description,
   className,
@@ -25,7 +31,7 @@ const ImageCard = ({
     <div
       className={clsx(
         className,
-        'group rounded-3xl p-4 flex flex-col justify-end items-start relative overflow-hidden'
+        'group rounded-3xl p-4 flex flex-col justify-end items-start relative overflow-hidden',
       )}
       style={{
         background: `url(${image}) no-repeat center center/cover`,
@@ -33,9 +39,19 @@ const ImageCard = ({
       }}
       {...props}
     >
-      {title && <h2 className="text-4xl text-white">{title}</h2>}
+      {badge && (
+        <span className="absolute top-4 left-4 border border-white text-white text-xs tracking-widest uppercase px-2 py-1">
+          {badge}
+        </span>
+      )}
+      {(title || subtitle) && (
+        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+      )}
+      {title && <h2 className="relative text-4xl text-white">{title}</h2>}
       {subtitle && (
-        <h3 className="font-light text-neutral-200 italic">{subtitle}</h3>
+        <h3 className="relative font-light text-neutral-200 italic">
+          {subtitle}
+        </h3>
       )}
       {description && (
         <div className="p-4 hidden absolute top-0 left-0 right-0 bottom-0 bg-black bg-opacity-50 group-hover:flex justify-center items-center text-white">
@@ -45,7 +61,14 @@ const ImageCard = ({
     </div>
   );
 
-  return to ? <Link to={to}>{ImageCardBase}</Link> : ImageCardBase;
+  if (to) return <Link to={to}>{ImageCardBase}</Link>;
+  if (href)
+    return (
+      <a href={href} target="_blank" rel="noreferrer">
+        {ImageCardBase}
+      </a>
+    );
+  return ImageCardBase;
 };
 
 export default ImageCard;
