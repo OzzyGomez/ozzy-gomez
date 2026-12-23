@@ -71,7 +71,7 @@ const ShoppingList = ({ recipe }: { recipe: RecipeType }) => {
                   type="checkbox"
                   checked={isChecked}
                   onChange={() => toggle(item.name)}
-                  className="w-5 h-5 accent-black flex-shrink-0"
+                  className="w-5 h-5 accent-black shrink-0"
                 />
                 <span
                   className={clsx(isChecked && 'line-through text-neutral-400')}
@@ -202,7 +202,7 @@ const Recipe = () => {
                 key={ingredient.item}
                 className="p-4 flex flex-col sm:flex-row gap-1 sm:gap-4"
               >
-                <span className="sm:w-36 flex-shrink-0 font-light text-neutral-500">
+                <span className="sm:w-36 shrink-0 font-light text-neutral-500">
                   {ingredient.amount}
                 </span>
                 <span className="flex-1">
@@ -234,7 +234,7 @@ const Recipe = () => {
           <ol className="flex flex-col gap-4">
             {recipe.steps.map((step, index) => (
               <li key={index} className="flex gap-4">
-                <span className="w-8 h-8 flex-shrink-0 border-2 border-black flex items-center justify-center text-sm">
+                <span className="w-8 h-8 shrink-0 border-2 border-black flex items-center justify-center text-sm">
                   {index + 1}
                 </span>
                 <span className="pt-1">{step}</span>

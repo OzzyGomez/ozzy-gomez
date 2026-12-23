@@ -35,7 +35,7 @@ const Home = () => {
           background: `url(${image}) no-repeat center center/cover `,
         }}
       />
-      <div className="relative h-dvh w-dvh overflow-hidden flex">
+      <div className="relative h-dvh w-full overflow-hidden flex">
         {/* <div className={classes['video-background']}>
           <div className={classes['video-foreground']}>
             <iframe

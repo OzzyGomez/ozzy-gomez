@@ -45,7 +45,7 @@ const ImageCard = ({
         </span>
       )}
       {(title || subtitle) && (
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-t from-black/60 via-transparent to-transparent" />
       )}
       {title && <h2 className="relative text-4xl text-white">{title}</h2>}
       {subtitle && (
@@ -54,7 +54,7 @@ const ImageCard = ({
         </h3>
       )}
       {description && (
-        <div className="p-4 hidden absolute top-0 left-0 right-0 bottom-0 bg-black bg-opacity-50 group-hover:flex justify-center items-center text-white">
+        <div className="p-4 hidden absolute top-0 left-0 right-0 bottom-0 bg-black/50 group-hover:flex justify-center items-center text-white">
           {description}
         </div>
       )}

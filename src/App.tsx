@@ -30,8 +30,8 @@ function ScrollToTop() {
 const App = () => {
   const [showRunner, setShowRunner] = useState(false);
   const inputRef = useRef('');
-  const resetTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
-  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
+  const resetTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const hideTimeoutRef = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
     const secret = 'runner';
