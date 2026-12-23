@@ -15,11 +15,14 @@ import { fas } from '@fortawesome/free-solid-svg-icons';
 import { far } from '@fortawesome/free-regular-svg-icons';
 import Projects from './Pages/Projects';
 import SonicGif from './Assets/sonic.gif';
+import { usePageViews } from './analytics';
 
 library.add(fab, fas, far);
 
-function ScrollToTop() {
+/** Runs on every route change: scroll to the top and count the page view. */
+function RouteEffects() {
   const location = useLocation();
+  usePageViews();
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -64,7 +67,7 @@ const App = () => {
 
   return (
     <HashRouter basename="/">
-      <ScrollToTop />
+      <RouteEffects />
       {showRunner && (
         <img
           src={SonicGif}
