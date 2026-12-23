@@ -8,6 +8,7 @@ import Contact from './Pages/Contact';
 import Recipes from './Pages/Recipes';
 import Recipe from './Pages/Recipe';
 import Cut from './Pages/Cut';
+import Games from './Pages/Games';
 import { library } from '@fortawesome/fontawesome-svg-core';
 import { fab } from '@fortawesome/free-brands-svg-icons';
 import { fas } from '@fortawesome/free-solid-svg-icons';
@@ -80,6 +81,7 @@ const App = () => {
         <Route path="/projects" element={<Projects />} />
         <Route path="/projects/music" element={<Music />} />
         <Route path="/projects/cut" element={<Cut />} />
+        <Route path="/projects/games" element={<Games />} />
         <Route path="/projects/recipes" element={<Recipes />} />
         <Route path="/projects/recipes/:slug" element={<Recipe />} />
       </Routes>

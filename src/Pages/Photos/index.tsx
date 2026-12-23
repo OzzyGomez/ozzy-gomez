@@ -49,7 +49,7 @@ const Photos = () => {
               src={photo.image}
               alt={photo.caption}
               loading="lazy"
-              className="w-full h-auto block transition-transform duration-500 group-hover:scale-105"
+              className="w-full h-auto block"
             />
             <div className="absolute inset-x-0 bottom-0 p-4 bg-linear-to-t from-black/70 to-transparent text-white font-light sm:opacity-0 sm:group-hover:opacity-100 transition-opacity">
               {photo.caption}
