@@ -82,7 +82,7 @@ const About = () => {
           </div>
         </div>
 
-        <div className="relative h-80 sm:h-[30rem] flex items-center justify-center">
+        <div className="relative h-80 sm:h-120 flex items-center justify-center">
           {stack.map((card) => (
             <div
               key={card.image}
