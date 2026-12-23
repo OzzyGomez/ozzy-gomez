@@ -1,3 +1,4 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import clsx from 'clsx';
 import React, { ReactNode, HTMLProps } from 'react';
 import { Link, LinkProps } from 'react-router-dom';
@@ -39,6 +40,14 @@ const ImageCard = ({
       }}
       {...props}
     >
+      {href && (
+        <span
+          className="absolute top-4 right-4 text-white drop-shadow-[0_1px_2px_rgba(0,0,0,0.6)]"
+          aria-hidden="true"
+        >
+          <FontAwesomeIcon icon="arrow-up-right-from-square" />
+        </span>
+      )}
       {badge && (
         <span className="absolute top-4 left-4 border border-white text-white text-xs tracking-widest uppercase px-2 py-1">
           {badge}

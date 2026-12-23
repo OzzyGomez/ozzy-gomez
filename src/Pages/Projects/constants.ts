@@ -1,6 +1,7 @@
 import LakeRunImage from '../../Assets/lake-run-2.jpeg';
 import RunOutfitImage from '../../Assets/run-outfit.jpeg';
 import BlackAndWhiteImage from '../../Assets/blackandwhite.jpg';
+import BeachImage from '../../Assets/beach.jpg';
 
 export interface Project {
   title: string;
@@ -31,5 +32,11 @@ export const projects: Project[] = [
     subtitle: 'High protein, low calorie takes on popular dishes',
     image: BlackAndWhiteImage,
     to: '/projects/recipes',
+  },
+  {
+    title: 'Photography',
+    subtitle: 'Collections on Pixieset',
+    image: BeachImage,
+    href: 'https://ozzygomez.pixieset.com/',
   },
 ];

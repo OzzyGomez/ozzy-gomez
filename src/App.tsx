@@ -38,7 +38,7 @@ const App = () => {
     const handleKeyPress = (event: KeyboardEvent) => {
       if (event.key.length !== 1) return; // ignore Shift, Arrow keys, etc.
       inputRef.current = (inputRef.current + event.key.toLowerCase()).slice(
-        -secret.length
+        -secret.length,
       );
 
       if (inputRef.current === secret) {
